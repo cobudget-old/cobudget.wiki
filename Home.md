@@ -1,3 +1,5 @@
 Welcome to the cobudget wiki!
 
-[admin_faq](Admin FAQ)
+Questions?
+
+Check out our [Admin FAQ](admin_faq). 
