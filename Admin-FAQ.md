@@ -1,3 +1,5 @@
+# Admin FAQ
+
 1. If a bucket is archived, does the balance go back into the users’ accounts?
  * if you archive a bucket while its being funded (ie, _before_ it is completely funded), then yes, the funds do bounce back to the users who gave money. 
  * if you archive a bucket that has been funded, nothing happens to the funds (it just shows up as archived)
