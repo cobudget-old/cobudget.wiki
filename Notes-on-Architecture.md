@@ -76,7 +76,7 @@ It's also possible to use the frontend database to make the specific computation
 ## A few more notes on the of a frontend database.
 
 * It seems to minimise the necessary communication between backend and frontend, which is great, especially in a mobile context.
-* Mobile browsers have pretty restrictive memory requirements. To use this patterne it worthwhile investigating if we will bump up again those restriction - but then again, they will likely increase over time.
+* Mobile browsers have pretty restrictive memory requirements. To use this patterne it's worthwhile investigating if we will bump up again those restriction - but then again, they will likely decrease over time.
 * If the frontend database is used extensively for computations and validation, it becomes unclear where the business logic is actually executed. It might be beneficial to do this in the frontend from a performance standpoint, but it becomes harder to build new types of frontend functionality and ensuring the same business rules.
 
 
