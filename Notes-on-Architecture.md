@@ -19,6 +19,8 @@ All API calls that responds with data, is responding by sending one or more name
 * **Subscription_trackers.** See [SubscriptionTrackerSerializer](https://github.com/cobudget/cobudget-api/blob/master/app/serializers/subscription_tracker_serializer.rb)
 * **Users.** See [UserSerializer](https://github.com/cobudget/cobudget-api/blob/master/app/serializers/user_serializer.rb)
 
+All objects have ID's and links between objects is communicated through these Object ID's.
+
 ### Examples
 
 (*Group 41 is Enspiral*)
@@ -28,7 +30,7 @@ All API calls that responds with data, is responding by sending one or more name
 * The **GET Buckets** call (`api/v1/buckets?group_id=41`) responds with 43 `users` objects, 43 `subscription_trackers` objects, one `groups` object and 102 `buckets` objects 
 * The **GET Memberships** call (`api/v1/memberships?group_id=41`) responds with 243 `users` objects, 243 `subscription_trackers` objects, one `groups` object and 243 `memberships` objects.
 
-All objects have ID's and links between objects is communicated through these Object ID's.
+
 
 
 
