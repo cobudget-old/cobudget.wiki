@@ -73,7 +73,7 @@ The Loomio backend will proactively send changes in the data to the frontend usi
 
 It's also possible to use the frontend database to make the specific computations that is currently done by model attributes in the cobudget backend. Whether that is actually used in Loomio, I don't know.
 
-## A few more notes on the of a frontend database.
+## A few more notes on the use of a frontend database.
 
 * It seems to minimise the necessary communication between backend and frontend, which is great, especially in a mobile context.
 * Mobile browsers have pretty restrictive memory requirements. To use this patterne it's worthwhile investigating if we will bump up again those restriction - but then again, they will likely decrease over time.
