@@ -44,7 +44,7 @@ As API responses typically contains entire sets of objects, the default lazy rea
 
 Several of the model objects in the backend has attributes that return information that requires reads from other database tables. Examples:
 
-* `total_contributions` on the [`Bucket` model](https://github.com/cobudget/cobudget-api/blob/master/app/models/bucket.rb). This return the sum of contributions to this bucket. It will do a query on the `contributions` table to get the result.
+* `total_contributions` on the [`Bucket`](https://github.com/cobudget/cobudget-api/blob/master/app/models/bucket.rb) model. This return the sum of contributions to this bucket. It will do a query on the `contributions` table to get the result.
 
 
 ## Architectural properties
