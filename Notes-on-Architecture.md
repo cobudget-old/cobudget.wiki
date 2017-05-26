@@ -4,7 +4,7 @@ As of May 26, 2017
 
 ## Frontend design
 
-As explained by Rob, the frontend stores data in an in-memory database, [LokiJS](http://lokijs.org). The data in the database gets populated by API calls to the backend. 
+As explained by Rob, the frontend stores data in an in-memory database, [LokiJS](http://lokijs.org). The data in this database gets populated by API calls to the backend. 
 
 ## Backend/Frontend communication
 
@@ -19,7 +19,14 @@ All API calls that responds with data, is responding by sending one or more name
 * **Subscription_trackers.** See [SubscriptionTrackerSerializer](https://github.com/cobudget/cobudget-api/blob/master/app/serializers/subscription_tracker_serializer.rb)
 * **Users.** See [UserSerializer](https://github.com/cobudget/cobudget-api/blob/master/app/serializers/user_serializer.rb)
 
+### Examples
 
+(*Group 41 is Enspiral*)
+
+* The **GET Group** call (`api/v1/groups/41`) responds with one `groups` object.
+* The **GET Contributions** call (`api/v1/contributions?group_id=41`) responds with one `users` object, one `subscription_trackers` object and one `contributions` object.
+* The **GET Buckets** call (`api/v1/buckets?group_id=41`) responds with 43 `users` objects, 43 `subscription_trackers` objects, one `groups` object and 102 `buckets` objects 
+* The **GET Memberships** call (`api/v1/memberships?group_id=41`) responds with 243 `users` objects, 243 `subscription_trackers` objects, one `groups` object and 243 `memberships` objects.
 
 
 
