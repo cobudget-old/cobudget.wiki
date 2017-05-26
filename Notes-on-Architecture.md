@@ -55,7 +55,7 @@ For example will the **GET Memberships** call on the Enspiral group generate in 
 
 ## Architectural properties
 
-* All the Rails magic that makes this work makes the database tightly coupled with model objects, model objects tightly coupled with serialisers and the serialisers tightly coupled with the frontend. The tight coupling of the entire chain of objects makes is easy to makes changes in the database and see this propagate to the frontend.
+* All the Rails magic that makes this work makes the database tightly coupled with model objects, model objects tightly coupled with serialisers and the serialisers tightly coupled with the frontend. The tight coupling of the entire chain of objects makes is easy to make changes in the database and see this propagate to the frontend.
   - This is a great feature for building prototypes. It's easy to change things to experiment with new features and see the effects after a very short time. 
   - This makes it hard to make changes in one part of the code without having to change everything. Thus optimising to make faster queries or even change some of the database schema will be quite hard and require a lot of work.
 * The default Rails behaviour coupled with the chosen design makes the application unbearably slow for even moderate number of users and/or buckets in group.
@@ -69,14 +69,14 @@ For example will the **GET Memberships** call on the Enspiral group generate in 
 
 According to Rob, Loomio is build on the same basic pattern with PostgreSQL, Rails and the frontend in-memory database. However Loomio also has what seem to be significant differences.
 
-The Loomio backend will proactively send changes in the data to the frontend using WebSockets. This means the frontend database is now a constantly updated reflection of a well defined part of the backend stored data. The frontend database can then be used a the primary datasource for drawing in the frontend.
+The Loomio backend will proactively send changes in the data to the frontend using WebSockets. This means the frontend database is now a constantly updated reflection of a well defined part of the backend stored data. The frontend database can then be used a the primary datasource for display information in the frontend.
 
 It's also possible to use the frontend database to make the specific computations that is currently done by model attributes in the cobudget backend. Whether that is actually used in Loomio, I don't know.
 
 ## A few more notes on the use of a frontend database.
 
 * It seems to minimise the necessary communication between backend and frontend, which is great, especially in a mobile context.
-* Mobile browsers have pretty restrictive memory requirements. To use this patterne it's worthwhile investigating if we will bump up again those restriction - but then again, they will likely decrease over time.
+* Mobile browsers have pretty restrictive memory requirements. To use this pattern it's worthwhile investigating if we will bump up again those restriction - but then again, they will likely decrease over time.
 * If the frontend database is used extensively for computations and validation, it becomes unclear where the business logic is actually executed. It might be beneficial to do this in the frontend from a performance standpoint, but it becomes harder to build new types of frontend functionality and ensuring the same business rules.
 
 
