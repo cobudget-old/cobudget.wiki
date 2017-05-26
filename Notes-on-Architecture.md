@@ -36,12 +36,15 @@ The backend stores all data in [PostgreSQL](https://www.postgresql.org). Data is
 
 ### Lazy loading of associated objects
 
-ActiveRecord loads objects lazily by default. Thus an object is loaded through a SQL query only when the information is needed. The leads to a behaviour where [associated objects](http://guides.rubyonrails.org/association_basics.html) will be loaded one at the time as needed. The leads to a problem where lot's of small SQL queries is generated to load each object separately, rather than loading all of them at once. The is known as the [N + 1 query problem](http://guides.rubyonrails.org/active_record_querying.html#eager-loading-associations).
+ActiveRecord loads objects lazily by default. Thus an object is loaded through a SQL query only when the information is needed. The leads to a behaviour where [associated objects](http://guides.rubyonrails.org/association_basics.html) will be loaded one at a time as needed. The leads to a problem where lot's of small SQL queries is generated to load each object separately, rather than loading all of them at once. The is known as the [N + 1 query problem](http://guides.rubyonrails.org/active_record_querying.html#eager-loading-associations).
 
 As API responses typically contains entire sets of objects, the default lazy read behaviour is not optimal.
 
 ### Model object attributes that access other tables
 
+Several of the model objects in the backend has attributes that return information that requires reads from other database tables. Examples:
+
+* `total_contributions` on the [`Bucket` model](https://github.com/cobudget/cobudget-api/blob/master/app/models/bucket.rb). This return the sum of contributions to this bucket. It will do a query on the `contributions` table to get the result.
 
 
 ## Architectural properties
