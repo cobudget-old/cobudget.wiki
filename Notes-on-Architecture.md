@@ -30,6 +30,24 @@ All objects have ID's and links between objects is communicated through these Ob
 * The **GET Buckets** call (`api/v1/buckets?group_id=41`) responds with 43 `users` objects, 43 `subscription_trackers` objects, one `groups` object and 102 `buckets` objects 
 * The **GET Memberships** call (`api/v1/memberships?group_id=41`) responds with 243 `users` objects, 243 `subscription_trackers` objects, one `groups` object and 243 `memberships` objects.
 
+## Backend database access patterns
+
+The backend stores all data in [PostgreSQL](https://www.postgresql.org). Data is accessed solely through Rails ActiveRecord.
+
+### Lazy loading of associated objects
+
+ActiveRecord loads objects lazily by default. Thus an object is loaded through a SQL query only when the information is needed. The leads to a behaviour where [associated objects](http://guides.rubyonrails.org/association_basics.html) will be loaded one at the time as needed. The leads to a problem where lot's of small SQL queries is generated to load each object separately, rather than loading all of them at once. The is known as the [N + 1 query problem](http://guides.rubyonrails.org/active_record_querying.html#eager-loading-associations).
+
+As API responses typically contains entire sets of objects, the default lazy read behaviour is not optimal.
+
+### Model object attributes that access other tables
+
+
+
+## Architectural properties
+
+## Backend opt 
+
 
 
 
