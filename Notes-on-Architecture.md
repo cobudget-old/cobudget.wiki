@@ -63,9 +63,21 @@ For example will the **GET Memberships** call on the Enspiral group generate in 
 * The database in the frontend is not being used. 
   - Almost all navigation in the frontend will trigger API calls to get all objects to draw the necessary information in the displayed page. We might as well get information directly from the API response(s), not from the frontend database.
   - Attributes that make simple computations and/or make subqueries does this at the backend and then send the computed property to the frontend. The capabilities to do this in the frontend database is not taken advantage of.
+* The current API responses seem specifically tailored to the existing frontend. Again, this is great for experimentation and prototyping of features. Not so much for other kinds of interfaces and building other types of frontends.
 
 ## Notes on the Loomio architecture
 
+According to Rob, Loomio is build on the same basic pattern with PostgreSQL, Rails and the frontend in-memory database. However Loomio also has what seem to be significant differences.
+
+The Loomio backend will proactively send changes in the data to the frontend using WebSockets. This means the frontend database is now a constantly updated reflection of a well defined part of the backend stored data. The frontend database can then be used a the primary datasource for drawing in the frontend.
+
+It's also possible to use the frontend database to make the specific computations that is currently done by model attributes in the cobudget backend. Whether that is actually used in Loomio, I don't know.
+
+## A few more notes on the of a frontend database.
+
+* It seems to minimise the necessary communication between backend and frontend, which is great, especially in a mobile context.
+* Mobile browsers have pretty restrictive memory requirements. To use this patterne it worthwhile investigating if we will bump up again those restriction - but then again, they will likely increase over time.
+* If the frontend database is used extensively for computations and validation, it becomes unclear where the business logic is actually executed. It might be beneficial to do this in the frontend from a performance standpoint, but it becomes harder to build new types of frontend functionality and ensuring the same business rules.
 
 
 
