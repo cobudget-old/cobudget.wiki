@@ -45,11 +45,26 @@ As API responses typically contains entire sets of objects, the default lazy rea
 Several of the model objects in the backend has attributes that return information that requires reads from other database tables. Examples:
 
 * `total_contributions` on the [`Bucket`](https://github.com/cobudget/cobudget-api/blob/master/app/models/bucket.rb) model. This return the sum of contributions to this bucket. It will do a query on the `contributions` table to get the result.
+* `total_allocations` on the [`Membership`](https://github.com/cobudget/cobudget-api/blob/master/app/models/membership.rb) model. This return the sum of money this user has allocated to this group. It will do a query on the `allocations` table to get the result.
 
+Most of these attributes will be serialized when the object is used for a API response. This means all the related SQL queries will be called - one call for one attribute value in one object.
+
+### Some API calls are quite slow
+
+For example will the **GET Memberships** call on the Enspiral group generate in excess of 1500 SQL queries.
 
 ## Architectural properties
 
-## Backend opt 
+* All the Rails magic that makes this work makes the database tightly coupled with model objects, model objects tightly coupled with serialisers and the serialisers tightly coupled with the frontend. The tight coupling of the entire chain of objects makes is easy to makes changes in the database and see this propagate to the frontend.
+  - This is a great feature for building prototypes. It's easy to change things to experiment with new features and see the effects after a very short time. 
+  - This makes it hard to make changes in one part of the code without having to change everything. Thus optimising to make faster queries or even change some of the database schema will be quite hard and require a lot of work.
+* The default Rails behaviour coupled with the chosen design makes the application unbearably slow for even moderate number of users and/or buckets in group.
+* Optimising this slowness away is possible, but require careful investigation of access patterns and adding eager load directives at specific points. It feels like Rails and ActiveRecord is more in the way than helping. This might be helped by using the frontend database more (more on this later).
+* The database in the frontend is not being used. 
+  - Almost all navigation in the frontend will trigger API calls to get all objects to draw the necessary information in the displayed page. We might as well get information directly from the API response(s), not from the frontend database.
+  - Attributes that make simple computations and/or make subqueries does this at the backend and then send the computed property to the frontend. The capabilities to do this in the frontend database is not taken advantage of.
+
+## Notes on the Loomio architecture
 
 
 
